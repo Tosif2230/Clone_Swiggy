@@ -3,8 +3,8 @@ import React from "react";
 function RestaurantCard({ restArr }) {
   return restArr.map((item, index) => {
     return (
-      <div key={index}>
-        <div className="m-10">
+      <div>
+        <div key={index} className="m-10">
           <img
             className="h-50 w-70 rounded-2xl overflow-hidden"
             src={`https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_660/${item.info.cloudinaryImageId}`}
