@@ -1,8 +1,10 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 function RestaurantCard({ restArr }) {
   return restArr.map((item, index) => {
     return (
+      <Link to={`restaurent/${item.info.id}`}>
       <div>
         <div key={index} className="m-6">
           <img
@@ -24,6 +26,7 @@ function RestaurantCard({ restArr }) {
           </div>
         </div>
       </div>
+      </Link>
     );
   });
 }

@@ -1,4 +1,3 @@
-
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
@@ -10,6 +9,9 @@ import SignIn from './components/SignIn.jsx'
 import Cart from './components/Cart.jsx'
 import Search from './components/Search.jsx'
 import Error from './components/Error.jsx'
+import RestaurentDetails from './components/RestaurentDetails.jsx'
+import { Provider } from 'react-redux'
+import appStore from './utils/appStore.js'
 
 const appRoute = createBrowserRouter([
   {
@@ -39,6 +41,10 @@ const appRoute = createBrowserRouter([
       {
         path: "/cart",
         element: <Cart/>
+      },
+      {
+        path: "/restaurent/:id",
+        element: <RestaurentDetails/>
       }
     ],
     errorElement: <Error/>
@@ -48,6 +54,8 @@ const appRoute = createBrowserRouter([
 ])
 
 createRoot(document.getElementById('root')).render(
-  <RouterProvider router ={appRoute}></RouterProvider>
+  <Provider store = {appStore}>
+      <RouterProvider router ={appRoute}></RouterProvider>
+  </Provider>
     
 )

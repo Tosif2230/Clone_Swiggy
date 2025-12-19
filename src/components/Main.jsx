@@ -1,4 +1,4 @@
-
+import Clock from "./Clock"
 import RestaurantCard from "./RestaurantCard";
 import ApiCalling from "./ApiCalling";
 import { useEffect, useState } from "react";
@@ -30,6 +30,7 @@ function Main() {
 
   return (
     <div className="bg-gray-50">
+      <Clock />
       <h1 className="text-3xl font-bold mx-25">Restaurants with online food delivery in Jodhpur</h1>
       <button onClick={handleRating} className={isClicked1?"bg-yellow-300 border rounded-lg m-5 p-2 cursor-pointer":"border rounded-lg m-5 p-2 cursor-pointer"}>Rating 4.2+</button>
       <button onClick={handleReset} className={isClicked2?"bg-yellow-300 border rounded-lg m-5 p-2 cursor-pointer":"border rounded-lg m-5 p-2 cursor-pointer"}>Reset</button>

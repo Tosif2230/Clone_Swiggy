@@ -6,10 +6,12 @@ import { IoHelpBuoyOutline } from "react-icons/io5";
 import { SlUser } from "react-icons/sl";
 import { PiHandbagSimple } from "react-icons/pi";
 import { Link } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 
 
 
 function Header() {
+  const cartItems = useSelector((store)=>store.cart.items)
   return (
     <div>
       <nav className='flex justify-between mx-10 p-6 items-center'>
@@ -21,7 +23,7 @@ function Header() {
        <Link to="/offers"><li className='flex items-center gap-2'><span><BiSolidOffer /></span><span>Offers</span></li></Link>
        <Link to="/help"><li className='flex items-center gap-2'><span><IoHelpBuoyOutline /></span><span>Help</span></li></Link>
        <Link to="/signin"><li className='flex items-center gap-2'><span><SlUser /></span><span>Sign In</span></li></Link>
-       <Link to="/cart"><li className='flex items-center gap-2'><span><PiHandbagSimple /></span><span>Cart</span></li></Link>
+       <Link to="/cart"><li className='flex items-center gap-2'><span><PiHandbagSimple /></span><span>Cart - {cartItems.length}</span></li></Link>
       </ul>
       </nav>
     </div>
